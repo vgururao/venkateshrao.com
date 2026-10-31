@@ -1,5 +1,7 @@
 # venkateshrao.com
 
+> **Environment rules, keys & safety policies:** see [Code/CLAUDE.md](../CLAUDE.md) — read before starting work.
+
 Personal site for Venkatesh Rao. Deployed to **Cloudflare Pages** at the custom domain **venkateshrao.com**. Renamed from `vgururao.github.io` 2026-08-03 when hosting moved off GitHub Pages (fully decommissioned same day).
 
 ## Architecture
@@ -99,8 +101,25 @@ Do not hand-edit these files. To update them, run the relevant generator and com
 
 ## Deployment Notes
 
-- **Push to `master` → GitHub Actions (`.github/workflows/deploy.yml`) → Cloudflare Pages.** The workflow stages a copy of the tree with source/tooling files excluded (`build.py`, `CLAUDE.md`, `content/`, `templates/`, `stories/index.py`) before running `wrangler pages deploy` — Cloudflare Pages direct-upload has no working ignore-file mechanism of its own (`.assetsignore` only applies to Workers static assets, and `.gitignore` isn't appropriate since these files are legitimately git-tracked). This is GitHub Actions doing the deploy, not Cloudflare's own dashboard Git integration (that has no CLI/API equivalent and needs a one-time manual OAuth click-through — not used here).
+- **Push to `master` → GitHub Actions (`.github/workflows/deploy.yml`) → Cloudflare Pages.** The workflow stages a copy of the tree with source/tooling files excluded (`build.py`, `CLAUDE.md`, `content/`, `templates/`, `stories/index.py`, `status.md`) before running `wrangler pages deploy` — Cloudflare Pages direct-upload has no working ignore-file mechanism of its own (`.assetsignore` only applies to Workers static assets, and `.gitignore` isn't appropriate since these files are legitimately git-tracked). This is GitHub Actions doing the deploy, not Cloudflare's own dashboard Git integration (that has no CLI/API equivalent and needs a one-time manual OAuth click-through — not used here).
 - No staging environment
 - The custom domain (`venkateshrao.com`) is configured on the Cloudflare Pages project (`venkateshrao-static`), not via any file in this repo — there is no `CNAME` file anymore (that was GitHub Pages-specific; removed when GitHub Pages was decommissioned 2026-08-03)
 - Images are committed directly to the repo (no CDN or external asset store)
 - **GitHub Pages is fully decommissioned** (2026-08-03) — disabled via the GitHub API, confirmed 404 on `repos/vgururao/venkateshrao.com/pages`. This repo was renamed from `vgururao.github.io` the same day (GitHub Pages' automatic-hosting convention no longer applied once deploy moved to Cloudflare). Dynamic subsections/subdomains for venkateshrao.com live in the sibling project `../venkateshrao-cloudflare/`, never in this repo.
+
+## Status
+
+See [`status.md`](status.md). It is excluded from the public deploy (like `CLAUDE.md`).
+
+## Session rituals
+
+**Base:** [`Code/devops/rituals.md`](../devops/rituals.md) — default ritual, v1.1. Startup is S1–S7, wrap-up is W0–W7 (IDs reserved). Everything below is this
+project's **local config**; it adds steps, and overrides a default step only with the reason written in *Overrides*.
+
+**Ritual config**
+- **Log:** `status.md` (dated entry, non-skippable). Devlog: none.
+- **Startup extras (S5):** none
+- **Verification (W2):** run `build.py`, then open the changed page locally and look at it.
+- **Wrap-up extras (after W5):** none
+- **Deploy policy:** **push = deploy** here (GitHub Actions publishes on push to `master`), so commit freely but push only if Venkat says so.
+- **Carry-overs (S6):** none
